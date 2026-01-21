@@ -16,14 +16,6 @@ defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
 # Change "Tracking speed" to 7 (4th away from "Fast")
 
 #############################################################
-# ssh                                                       #
-#############################################################
-
-# Generate SSH Key & Add to GitHub Account
-# https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
-# https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account
-
-#############################################################
 # Homebrew                                                  #
 #############################################################
 
@@ -83,6 +75,19 @@ extensions=(
 for extension in "${extensions[@]}"; do
     code --install-extension "$extension"
 done
+
+#############################################################
+# ssh                                                       #
+#############################################################
+
+# Generate SSH Key & Add to GitHub Account
+# https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+ssh-keygen -t ed25519 -C "$(git config user.email)"
+echo -e "Host github.com\n  AddKeysToAgent yes\n  UseKeychain yes\n  IdentityFile ~/.ssh/id_ed25519" >> ~/.ssh/config
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+# https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account
+echo "Copying ssh Public Key to Clipboard"
+pbcopy < ~/.ssh/id_ed25519.pub
 
 #############################################################
 # Applications                                              #
