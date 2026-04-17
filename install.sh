@@ -15,6 +15,21 @@ defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
 # Change "Secondary click" to "Click Right Side"
 # Change "Tracking speed" to 7 (4th away from "Fast")
 
+# Lock Screen
+# Change "Start Screen Saver when inactive"
+# Change "Turn display off when inactive"
+# Change "Require password after screen saver begins or display is turned off"
+
+# Desktop & Dock
+# Make "Size" smaller
+# Make "Magnification" "Large"
+# Turn Off "Show suggested and recent apps in Dock"
+# Hot Corners: Bottom Right -> "Start Screen Saver", Bottom Left -> "Launchpad"
+
+# Control Center
+# Bluetooth: "Show in Menu Bar"
+# Sound: "Always Show in Menu Bar"
+
 #############################################################
 # Homebrew                                                  #
 #############################################################
@@ -30,7 +45,7 @@ eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 # See: https://docs.brew.sh/Analytics
 brew analytics off
 
-brew bundle
+brew bundle --verbose
 
 #############################################################
 # Software Development                                      #
@@ -38,6 +53,9 @@ brew bundle
 
 # Set Up Git
 cp .gitconfig ~/.gitconfig
+
+# Install Bun
+curl -fsSL https://bun.com/install | bash
 
 # Install Claude Code
 curl -fsSL https://claude.ai/install.sh | bash
@@ -76,6 +94,9 @@ for extension in "${extensions[@]}"; do
     code --install-extension "$extension"
 done
 
+echo "Set up the 1Password CLI"
+echo "https://developer.1password.com/docs/cli/get-started/#step-2-turn-on-the-1password-desktop-app-integration"
+
 #############################################################
 # ssh                                                       #
 #############################################################
@@ -95,3 +116,4 @@ pbcopy < ~/.ssh/id_ed25519.pub
 
 # Install Any Software Updates
 # Install Xcode, TestFlight, Apple Developer from the App Store
+# Install Postico from: https://releases.eggerapps.at/postico2/downloads
